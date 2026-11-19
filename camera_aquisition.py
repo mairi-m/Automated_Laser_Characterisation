@@ -31,7 +31,7 @@ with TLCameraSDK() as sdk:
 
     with sdk.open_camera(available_cameras[0]) as camera:
         camera.operation_mode = OPERATION_MODE.SOFTWARE_TRIGGERED
-        camera.exposure_time_us = 10000  # set exposure to 11 ms
+        camera.exposure_time_us = 11000  # set exposure to 11 ms
         camera.frames_per_trigger_zero_for_unlimited = 0  # start camera in continuous mode
         camera.image_poll_timeout_ms = 1000  # 1 second polling timeout
 
@@ -55,7 +55,7 @@ with TLCameraSDK() as sdk:
         print("frame #{} received!".format(frame.frame_count))
         image = np.copy(frame.image_buffer).reshape(camera.image_height_pixels, camera.image_width_pixels) 
 
-        print(image[350:400, 100:150])
+        print(np.max(image))
         #image_array = np.full((camera.image_height_pixels, camera.image_width_pixels, 3), 0, dtype=np.uint8)
         #image_array[:,:,0] = image
         #image_array[:,:,1] = image
@@ -79,14 +79,14 @@ with TLCameraSDK() as sdk:
         cbar.set_label("Pixel Value")
         plt.xlabel("Width (Pixels)")
         plt.ylabel("Height (Pixels)")
-        plt.title("Yoda as taken by camera_aquisition.py (Exposure 11ms)")
-        plt.savefig("yoda_aquisition.png")
+        plt.title("Yoda as taken by camera_acquisition.py (Exposure 11ms)")
+        plt.savefig("yoda_acquisition.png")
 
         plt.figure(figsize=(8,6))
         plt.xlabel("Pixel Value")
         plt.ylabel("Counts")
         plt.title("Yoda image histogram")
-        plt.hist(image.ravel(), bins=2**10)
+        plt.hist(image.ravel(), bins=2**8)
         plt.savefig("yoda_histogram.png")
         plt.show()
 

@@ -8,22 +8,35 @@ import matplotlib.pyplot as plt
 cam = tl.ThorlabsTLCamera("18009")
 
 serials = tl.list_cameras_tlcam()
-print(serials)
+print(serials[0])
 
 #print(cam.get_full_info())
 
 #time.sleep(15)
 #print("slept")
 
-cam.set_exposure(1E-3)
+cam.set_exposure(1e-3)
 
+print(cam.get_full_info())
 image = cam.snap(timeout=15)
 
-print(image)
+plt.figure(figsize=(8,6))
+plt.imshow(image, cmap="gray")
+cbar = plt.colorbar(shrink=0.6)
+cbar.set_label("Pixel Value")
+plt.xlabel("Width (Pixels)")
+plt.ylabel("Height (Pixels)")
+
+
+plt.figure(figsize=(8,6))
+plt.xlabel("Pixel Value")
+plt.ylabel("Counts")
+plt.hist(image.ravel(), bins=2**8)
+
+plt.show()
 cam.close()
 
-plt.imshow(image)
-plt.show()
+
 
 """
 cv2.imwrite("pic.png", image)
