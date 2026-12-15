@@ -15,7 +15,7 @@ print(serials[0])
 #time.sleep(15)
 #print("slept")
 
-cam.set_exposure(1e-3)
+cam.set_exposure(1E-3) # given in seconds
 
 print(cam.get_full_info())
 image = cam.snap(timeout=15)
